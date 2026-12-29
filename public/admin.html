@@ -1,0 +1,139 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d18">
+
+  <title>Feliz Aniversário, Herdeira! ❤️</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main class="shell">
+
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark">❤️</span>
+        <span>FLOCOs</span>
+      </div>
+
+      <span class="top-note">PAINEL PRIVADO</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        UMA SURPRESA ESPECIAL
+      </div>
+
+      <h1>
+        Feliz aniversário,<br>
+        <span>Herdeira! ❤️</span>
+      </h1>
+
+      <p class="muted">
+        Prepare sua surpresa! Envie o vídeo e gere um link privado
+        para compartilhar esse momento especial.
+      </p>
+    </section>
+
+    <section class="panel">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ÁREA ADMINISTRATIVA</div>
+          <h2>Preparar surpresa</h2>
+        </div>
+
+        <div class="lock">🔒 PRIVADO</div>
+      </div>
+
+      <form id="uploadForm">
+
+        <label for="password">Senha administrativa</label>
+
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Digite sua senha"
+          required
+        >
+
+        <label class="drop" for="video">
+          <span class="upload-icon">↑</span>
+
+          <strong id="fileLabel">
+            Escolha o vídeo da surpresa
+          </strong>
+
+          <small>
+            MP4, WebM, MOV e outros formatos de vídeo compatíveis.
+            O vídeo será otimizado automaticamente.
+          </small>
+
+          <input
+            id="video"
+            type="file"
+            accept="video/*"
+            required
+          >
+        </label>
+
+        <div class="settings">
+
+          <div>
+            <small>EXPIRAÇÃO</small>
+            <strong>24 horas</strong>
+          </div>
+
+          <div>
+            <small>ACESSO</small>
+            <strong>Link privado</strong>
+          </div>
+
+          <div>
+            <small>VISUALIZAÇÃO</small>
+            <strong>Única</strong>
+          </div>
+
+        </div>
+
+        <button
+          class="primary"
+          id="submitBtn"
+          type="submit"
+        >
+          Enviar vídeo e gerar link <span>↗</span>
+        </button>
+
+      </form>
+
+      <div
+        id="result"
+        class="result hidden"
+        aria-live="polite"
+      ></div>
+
+      <p
+        id="error"
+        class="error hidden"
+        role="alert"
+      ></p>
+
+    </section>
+
+    <footer>
+      FELIZ ANIVERSÁRIO, HERDEIRA!
+      <span>•</span>
+      Feito com carinho pelo Flocos ❤️
+    </footer>
+
+  </main>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

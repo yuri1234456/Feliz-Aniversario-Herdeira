@@ -1,0 +1,10 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+data/
+public/fundo.mp4
+*.log
+*.tmp
+*.original

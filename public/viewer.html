@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+
+  <title>Feliz Aniversário, Herdeira! ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      background: #080d19;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* VÍDEO DE FUNDO */
+
+    .background-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .background-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 20, 0.48);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* CONTEÚDO TRANSPARENTE */
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      padding: 25px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .heart {
+      font-size: 42px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 3px 12px #ff5caa);
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 43px);
+      color: #ffffff;
+      margin: 0 0 28px;
+      line-height: 1.2;
+      font-weight: 900;
+      text-shadow:
+        0 2px 5px #000,
+        0 0 15px #ff5caa,
+        0 0 30px #e83f91;
+    }
+
+    h1 span {
+      color: #ff9bc9;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.85;
+      text-align: center;
+      margin-bottom: 28px;
+      color: #ffffff;
+      text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.95),
+        0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .message p {
+      margin: 0 0 20px;
+    }
+
+    .message strong {
+      color: #ff9bc9;
+      font-size: 18px;
+      text-shadow:
+        0 2px 5px #000,
+        0 0 14px #e83f91;
+    }
+
+    .surprise {
+      font-size: 17px;
+      color: #ffb2d4;
+      font-weight: bold;
+      margin: 28px 0 18px;
+      text-shadow:
+        0 2px 5px #000,
+        0 0 14px #e83f91;
+    }
+
+    /* VÍDEO PRINCIPAL */
+
+    .video-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #080808;
+      margin: 20px 0;
+      border: 1px solid rgba(255, 160, 205, 0.55);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    #player {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      background: #000;
+    }
+
+    /* BOTÃO */
+
+    button {
+      width: 100%;
+      padding: 17px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: linear-gradient(110deg, #f47bad, #d63d87);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow:
+        0 5px 25px rgba(232, 63, 145, 0.4),
+        0 0 15px rgba(255, 155, 201, 0.2);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    button:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .tiny {
+      font-size: 12px;
+      color: #ffffff;
+      margin-top: 16px;
+      line-height: 1.6;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    /* MENSAGENS DE ESTADO */
+
+    .state {
+      padding: 20px 0;
+    }
+
+    .state h2 {
+      color: #ffacd0;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .state p {
+      color: white;
+      line-height: 1.6;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #ffffff;
+      font-size: 13px;
+      text-shadow:
+        0 2px 5px #000,
+        0 0 10px #e83f91;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 18px 10px;
+        align-items: flex-start;
+      }
+
+      .background-video {
+        object-position: center center;
+      }
+
+      .background-overlay {
+        background: rgba(3, 8, 20, 0.55);
+      }
+
+      .container {
+        padding: 24px 12px;
+        margin-top: 10px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .message {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .message strong {
+        font-size: 16px;
+      }
+
+      .surprise {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FUNDO ANIMADO EM LOOP -->
+
+  <video
+    class="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+    disablePictureInPicture>
+    <source src="/fundo.mp4" type="video/mp4">
+  </video>
+
+  <div class="background-overlay"></div>
+
+  <!-- PÁGINA DE ANIVERSÁRIO -->
+
+  <main class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>
+      Feliz aniversário,<br>
+      <span>Herdeira!</span>
+    </h1>
+
+    <div id="loading" class="state">
+      <h2>Preparando sua surpresa...</h2>
+      <p>Um momento especial está esperando por você. ❤️</p>
+    </div>
+
+    <div id="ready" class="hidden">
+
+      <div class="message">
+
+        <p>
+          Hoje é o seu dia, e eu quero que você saiba o quanto é especial.
+          Que nunca faltem motivos para sorrir e que você nunca se esqueça
+          de que sempre poderá contar com seu amigo Flocos aqui kkk ❤️
+        </p>
+
+        <p>
+          Aproveite cada segundo do seu dia, porque você merece tudo de
+          mais bonito que a vida pode oferecer.
+        </p>
+
+        <p>
+          <strong>
+            Parabéns! Que seu novo ciclo seja incrível! ❤️🎉
+          </strong>
+        </p>
+
+      </div>
+
+      <p class="surprise">
+        Preparei uma surpresa especial para você! ❤️
+      </p>
+
+      <div class="video-wrap">
+        <video
+          id="player"
+          playsinline
+          controls
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture>
+        </video>
+      </div>
+
+      <button id="playBtn">
+        Assistir surpresa ❤️
+      </button>
+
+      <p class="tiny">
+        Este vídeo é de visualização única. Após terminar,
+        o link será bloqueado.
+      </p>
+
+    </div>
+
+    <div
+      id="message"
+      class="state hidden"
+      aria-live="polite">
+    </div>
+
+    <footer>
+      Feito com carinho pelo Flocos ❤️
+    </footer>
+
+  </main>
+
+  <script src="/viewer.js" defer></script>
+
+</body>
+</html>
